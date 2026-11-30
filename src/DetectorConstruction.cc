@@ -1,5 +1,4 @@
 #include "DetectorConstruction.hh"
-
 #include "G4NistManager.hh"
 #include "G4Box.hh"
 #include "G4LogicalVolume.hh"
@@ -19,6 +18,7 @@
 #include <fstream>
 #include "G4OpticalSurface.hh"
 #include "G4LogicalSkinSurface.hh"
+#include "G4RotationMatrix.hh"
 #include "G4LogicalBorderSurface.hh"
 #include <vector>
 
@@ -219,6 +219,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
     reflector->SetMaterialPropertiesTable(surfMPT);
 
     //4 Detector geometry 
+    //Global incline angle
+    G4double theta = 30.0 * deg;
+    G4Transform3D transformGlobal = G4RotateX3D(theta);  
+
     //Height between detectors
     G4double pitchY = 5.0 * cm; 
 
@@ -235,22 +239,20 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
         G4double yPos = (i - 0.5 * 3) * pitchY;
 
         //Rotation matrix
-        G4RotationMatrix* rot = nullptr;
+        G4RotationMatrix rot;
         //Z positions
         G4double zLG1    = zLG;
         G4double zDet1   = zDet;
-        //Rotate of 180 around y if i even
+        //Rotate of 180 (locally) around y if i even
         if (i % 2 == 0) {
            zLG1=-zLG;
            zDet1=-zDet;
-           rot = new G4RotationMatrix();
-           rot->rotateY(180.0 * deg); 
+           rot.rotateY(180.0 * deg); 
         }
 
         //Placement of the i scintillator
         G4VPhysicalVolume* physScint = new G4PVPlacement(
-            0,
-            G4ThreeVector(0, yPos, zScint),
+            transformGlobal * G4Transform3D(rot, G4ThreeVector(0, yPos, zScint)),
             fLogicTarget,
             "Target",
             logicWorld,
@@ -261,8 +263,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
         //Placement of the i lightguide
         G4VPhysicalVolume* physLightGuide = new G4PVPlacement(
-            rot,
-            G4ThreeVector(0, yPos, zLG1),
+            transformGlobal * G4Transform3D(rot, G4ThreeVector(0, yPos, zLG1)),
             logicLightGuide,
             "LightGuide",
             logicWorld,
@@ -270,11 +271,10 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
             i,      
             true
         );
-
+   
         //Placement of the i Detector 
         G4VPhysicalVolume* physDetector = new G4PVPlacement(
-            0,
-            G4ThreeVector(0, yPos, zDet1),
+            transformGlobal * G4Transform3D(rot, G4ThreeVector(0, yPos, zDet1)),
             logicDetector,
             "Detector",
             logicWorld,

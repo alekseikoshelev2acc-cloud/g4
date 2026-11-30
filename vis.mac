@@ -38,7 +38,7 @@
 /vis/viewer/set/lightsVector -1 0 0
 #
 #Add axis
-/vis/scene/add/axes 0 0 0 10 cm
+#/vis/scene/add/axes 0 0 0 10 cm
 #
 # Specify style (surface, wireframe, auxiliary edges,...)
 /vis/viewer/set/style wireframe

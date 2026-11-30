@@ -4,6 +4,7 @@
 #include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4PhysicalConstants.hh"
 #include "Randomize.hh"
 #include <cmath>
 using namespace std;
@@ -24,11 +25,6 @@ PrimaryGeneratorAction::PrimaryGeneratorAction()
 	// Config of the particle
 	fParticleGun->SetParticleDefinition(particle);
 
-	// Config of the shooting direction
-	fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., -1., 0.));
-
-	// Placing the gun before the target
-	fParticleGun->SetParticlePosition(G4ThreeVector(0. * cm, 9.0 * cm, 0. * cm));
 }
 
 PrimaryGeneratorAction::~PrimaryGeneratorAction()
@@ -47,10 +43,33 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
     G4double energy = emin + G4UniformRand() * (emax - emin);
     fParticleGun->SetParticleEnergy(energy);
 	cout << "Muon energy: " << energy << endl;
-	fParticleGun->GeneratePrimaryVertex(anEvent);
-	//Implementing flat angle distibutiom between the inclination angle and the maximal angle
+	//Config of the shooting direction and particle gun position
+	//Implementing flat zenith angle distibution between the inclination angle and the maximal angle
 	//Inclination angle 
-	G4double theta = 0;
+	G4double theta0 = -1.15 * rad;
+	//Max angle s
+	G4double Dtheta = 1.15 * rad;
+	G4double theta = theta0 + G4UniformRand() * (Dtheta-theta0);
+	cout << "Zenith angle: " << theta << endl;
+	//Implementing flat azimuthal angle distibution
 	//Max angle 
-	G4double Dtheta = sqrt(5);
+	G4double Dphi =  twopi * rad;
+	G4double phi = G4UniformRand() * Dphi;
+	cout << "Azimuthal angle: " << phi << endl;
+	fParticleGun->SetParticleMomentumDirection(G4ThreeVector(sin(pi-theta)*sin(phi), cos(pi-theta), sin(pi-theta)*cos(phi)));
+	//Implementing flat x distibution 
+	G4double xposmin = -23.5 * cm;
+	G4double xposmax = 23.5 * cm;
+	G4double xpos = xposmin + G4UniformRand() * (xposmax - xposmin);
+	cout << "Xpos: " << xpos << endl;
+	//Implementing flat z distibution 
+    G4double zposmin = -47 * cm;
+	G4double zposmax = 47 * cm;
+	G4double zpos = zposmin + G4UniformRand() * (zposmax - zposmin);
+	cout << "Zpos: " << zpos << endl;
+
+	fParticleGun->SetParticlePosition(G4ThreeVector(xpos, 23.5 * cm, zpos));
+	
+	fParticleGun->GeneratePrimaryVertex(anEvent);
+
 }
