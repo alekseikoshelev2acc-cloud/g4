@@ -23,18 +23,19 @@ void ActionInitialization::BuildForMaster() const
 //The workers threads simulate together
 void ActionInitialization::Build() const
 {
-	// 1. Particle gun
-	SetUserAction(new PrimaryGeneratorAction());
-
-	// 2. Worker thread also runs run 
+    // 1. Worker thread also runs run 
 
 	RunAction* runAction = new RunAction();
 	SetUserAction(runAction);
 
-	// 3. Event
+	// 1. Event
 
     EventAction* eventAction = new EventAction();
     SetUserAction(eventAction);
+
+	// 3. Particle gun
+
+    SetUserAction(new PrimaryGeneratorAction(eventAction));
 
 	// 4. Step
 	SetUserAction(new SteppingAction(fDetConstruction, eventAction));

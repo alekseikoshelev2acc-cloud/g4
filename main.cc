@@ -55,7 +55,7 @@ int main(int argc, char** argv)
 	G4UImanager* UImanager = G4UImanager::GetUIpointer();
 	UImanager->ApplyCommand("/control/execute vis.mac");
 	//Running for 1000 events
-	UImanager->ApplyCommand("/run/beamOn 1");
+	UImanager->ApplyCommand("/run/beamOn 100000");
 	//Opening the GI
 	ui->SessionStart();
 

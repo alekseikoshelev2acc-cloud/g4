@@ -45,6 +45,16 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
     }
     //Getting the track info
     G4Track* track = step->GetTrack();
+    //Is it the primary muon?
+    if (track->GetTrackID() == 1) {
+        auto volume = step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume();
+        //Is it touching the scintillator?
+        if (volume && volume->GetName() == "TargetLV") {
+        //Getting the copy number of the scintillator
+        G4int scintID = step->GetPreStepPoint()->GetTouchableHandle()->GetCopyNumber(); // 0, 1, 2 ou 3
+        fEventAction->MarkScintHit(scintID);
+    }
+}
     //Is the tracked particle a photon and is it its first step?
     /*if (track->GetDefinition() == G4OpticalPhoton::OpticalPhotonDefinition() &&
         track->GetCurrentStepNumber() == 1) 
@@ -61,6 +71,7 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
         analysisManager->FillH1(0, creationTime);
     }
     */
+   /*
    //Is the tracked particle a photon and does it hit the detector?
    G4VPhysicalVolume* preVolume = step->GetPreStepPoint()->GetPhysicalVolume();
    G4VPhysicalVolume* postVolume = step->GetPostStepPoint()->GetPhysicalVolume();
@@ -76,4 +87,5 @@ void SteppingAction::UserSteppingAction(const G4Step* step)
 
             G4AnalysisManager::Instance()->FillH2(0, x_cm, y_cm);
       }
+            */
 }

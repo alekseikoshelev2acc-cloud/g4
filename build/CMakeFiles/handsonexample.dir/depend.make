@@ -826,6 +826,7 @@ CMakeFiles/handsonexample.dir/src/EventAction.cc.o: /home/geant4/geant4-v11.4.3-
 CMakeFiles/handsonexample.dir/src/EventAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/tools/ntuple_booking
 CMakeFiles/handsonexample.dir/src/EventAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/tools/typedefs
 
+CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: ../include/EventAction.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: ../include/PrimaryGeneratorAction.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: ../src/PrimaryGeneratorAction.cc
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/CLHEP/Random/DualRand.h
@@ -903,6 +904,7 @@ CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/gean
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4Threading.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4ThreeVector.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4Types.hh
+CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4UserEventAction.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4VPrimaryGenerator.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4VUserPrimaryGeneratorAction.hh
 CMakeFiles/handsonexample.dir/src/PrimaryGeneratorAction.cc.o: /home/geant4/geant4-v11.4.3-install/include/Geant4/G4ios.hh

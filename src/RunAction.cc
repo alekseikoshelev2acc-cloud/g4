@@ -27,8 +27,9 @@ void RunAction::BeginOfRunAction(const G4Run*)
     
     //Declaring the object with DPS method
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+    analysisManager->OpenFile("Muons_vs_Theta.csv");
     
-    //Opening file
+    /*//Opening file
     //analysisManager->OpenFile("photons_creation_time_1.1.csv");
     analysisManager->OpenFile("photons_arrival_position.root");
 
@@ -42,7 +43,26 @@ void RunAction::BeginOfRunAction(const G4Run*)
     "Detector hit map: ;X (cm);Y (cm)", 
     100, -2.5, 2.5, 
     20,  -0.5, 0.5
-);
+);*/
+    //Creating a 1D Histogram with 66 bins between 0 and 66 deg (detected muons)
+    analysisManager->CreateH1(
+        "N_vs_Theta",
+        "Muons flux",
+        264, 0., 66.
+    );
+
+    //Same but for all muons
+    analysisManager->CreateH1(
+        "N_sim",
+        "Muons flux",
+        264, 0., 66.
+    );
+    //Same for the final, normilised histogram 
+    analysisManager->CreateH1(
+        "NdetoverNsim_vs_Theta",
+        "Muons flux",
+        264, 0., 66.
+    );
 }
 
 
@@ -50,6 +70,22 @@ void RunAction::BeginOfRunAction(const G4Run*)
 void RunAction::EndOfRunAction(const G4Run*)
 {
     G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+    //Necessary for the multithreaded mode
+    if (IsMaster()) {
+        auto hDet = analysisManager->GetH1(0);
+        auto hSim = analysisManager->GetH1(1);
+        //Normalising each bin by the total number of simulated photons at this bin
+        for (int i = 0; i < 264; i++) 
+        {
+            G4double nSim = hSim->bin_height(i);
+            G4double nDet = hDet->bin_height(i);
+            if (nSim > 0.) {
+                G4double binCenter = hDet->axis().bin_center(i);
+                G4double efficiency = nDet / nSim;
+                analysisManager->FillH1(2, binCenter, efficiency);
+            }
+        }
+    }
     //Writting and closing histogram
     analysisManager->Write();
     analysisManager->CloseFile(false);

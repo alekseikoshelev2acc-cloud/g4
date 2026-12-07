@@ -3,6 +3,7 @@
 
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "globals.hh"
+#include "EventAction.hh"
 
 class G4ParticleGun;
 class G4Event;
@@ -10,7 +11,7 @@ class G4Event;
 class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
 {
 public:
-    PrimaryGeneratorAction();
+    PrimaryGeneratorAction(EventAction* eventAction);
     // I don't undestand what is virtual
     virtual ~PrimaryGeneratorAction();
     //Declaration of the event
@@ -18,6 +19,7 @@ public:
 
 private:
     G4ParticleGun* fParticleGun;
+    EventAction* fEventAction = nullptr;
 };
 
 #endif

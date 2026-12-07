@@ -220,12 +220,7 @@ G4VPhysicalVolume* DetectorConstruction::Construct()
 
     //4 Detector geometry 
     //Global incline angle
-    //Implementing flat azimuthal angle distibution
-	//Max angle 
-	G4double Dphi =  twopi * rad;
-	G4double phi = G4UniformRand() * Dphi;
-	cout << "Azimuthal angle: " << phi << endl;
-    G4double theta = 3.0 * deg;
+    G4double theta = 0 * deg;
     G4Transform3D transformGlobal = G4RotateX3D(theta);  
 
     //Height between detectors
